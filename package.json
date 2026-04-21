@@ -1,6 +1,6 @@
 {
   "name": "sigma-html-export",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Turn a folder of Markdown files into a linked static HTML dashboard. Zero build step, works offline, incremental.",
   "type": "module",
   "bin": {
@@ -16,7 +16,8 @@
   "scripts": {
     "build": "node bin/cli.mjs",
     "build:force": "node bin/cli.mjs --force",
-    "demo": "node bin/cli.mjs --root demo --title 'Sigma HTML Export · Demo'"
+    "demo": "node bin/cli.mjs --root demo --title 'Sigma HTML Export · Demo'",
+    "demo:narrative": "node bin/cli.mjs --root demo-narrative --force"
   },
   "keywords": [
     "markdown",

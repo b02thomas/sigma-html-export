@@ -57,6 +57,7 @@ Options:
   --title <string>       Brand / title shown in header
   --subtitle <string>    Optional subtitle under the brand
   --theme <name>         Built-in theme (default: cream-ember)
+  --layout <name>        Layout: classic (default) or narrative (TOC + reveal + progress)
   --force, -f            Rebuild every HTML even if MD is older
   --themes               List built-in themes
   --lang <code>          HTML lang attribute (default: en)

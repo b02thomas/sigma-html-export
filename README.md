@@ -72,6 +72,7 @@ Open `index.html` in your browser. Done.
 | `--title <string>` | folder name | Brand / title shown in header |
 | `--subtitle <string>` | — | Optional subtitle under the brand |
 | `--theme <name>` | `cream-ember` | Built-in theme |
+| `--layout <name>` | `classic` | `classic` or `narrative` (see below) |
 | `--force`, `-f` | `false` | Rebuild every HTML even if MD is older |
 | `--themes` | — | List built-in themes |
 | `--lang <code>` | `en` | HTML `lang` attribute |
@@ -97,6 +98,37 @@ Drop a `sigma-html-export.config.json` in your doc root to lock the settings in:
 ```
 
 CLI flags override config values.
+
+## Layouts
+
+Two layouts ship in the box — pick via `--layout` or set `"layout"` in the config.
+
+### `classic` (default)
+
+Each `.md` renders as a single clean article page. A master `index.html` at the root lists every document in a grouped sidebar. Good for reference docs, spec dumps, documentation bundles.
+
+### `narrative`
+
+Each `.md` renders as a **step-by-step learning experience**:
+
+- The sidebar becomes a table of contents built from every `## Heading` in the document, numbered `01`, `02`, `03`…
+- As you scroll, the TOC auto-highlights the current step and marks earlier steps with ✓
+- Each step fades in as it enters the viewport (scroll-triggered reveal)
+- A progress bar shows how far through the document you are
+- Respects `prefers-reduced-motion` — no animations if the user opted out
+
+Perfect for:
+
+- Product walkthroughs (pricing → architecture → implementation)
+- Tutorials with linear flow
+- Design decisions explained in sequence
+- Pitch / sales bundles you want people to read in order
+
+```bash
+npx sigma-html-export --layout narrative
+```
+
+Authoring: just write normal Markdown with `## Heading` for each step. The tool handles splitting, numbering, and reveal logic at render-time in the browser — no frontmatter required, no framework, still self-contained.
 
 ## Themes
 
