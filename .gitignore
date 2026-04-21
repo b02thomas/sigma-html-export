@@ -1,0 +1,11 @@
+node_modules
+.DS_Store
+*.log
+dist
+build
+.env
+.env.local
+
+# Generated demo output (regenerate with `npm run demo`)
+demo/**/*.html
+demo/index.html

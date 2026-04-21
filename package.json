@@ -1,0 +1,44 @@
+{
+  "name": "sigma-html-export",
+  "version": "0.1.0",
+  "description": "Turn a folder of Markdown files into a linked static HTML dashboard. Zero build step, works offline, incremental.",
+  "type": "module",
+  "bin": {
+    "sigma-html-export": "./bin/cli.mjs"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "themes",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node bin/cli.mjs",
+    "build:force": "node bin/cli.mjs --force",
+    "demo": "node bin/cli.mjs --root demo --title 'Sigma HTML Export · Demo'"
+  },
+  "keywords": [
+    "markdown",
+    "html",
+    "static-site",
+    "dashboard",
+    "docs",
+    "sigma-protocol",
+    "spec",
+    "documentation"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "author": "Benedikt <enginelyra@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/b02thomas/sigma-html-export.git"
+  },
+  "bugs": {
+    "url": "https://github.com/b02thomas/sigma-html-export/issues"
+  },
+  "homepage": "https://github.com/b02thomas/sigma-html-export#readme"
+}

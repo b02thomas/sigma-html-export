@@ -1,0 +1,11 @@
+{
+  "title": "Sigma HTML Export",
+  "subtitle": "Demo Project",
+  "theme": "cream-ember",
+  "lang": "en",
+  "meta": {
+    "Version": "demo",
+    "Source": "github.com/b02thomas/sigma-html-export",
+    "License": "MIT"
+  }
+}
