@@ -76,8 +76,55 @@ Open `index.html` in your browser. Done.
 | `--force`, `-f` | `false` | Rebuild every HTML even if MD is older |
 | `--themes` | — | List built-in themes |
 | `--lang <code>` | `en` | HTML `lang` attribute |
+| `--no-manifest` | off | Skip writing `manifest.json` |
+| `--no-llms` | off | Skip writing `llms.txt` and `llms-full.txt` |
+| `--no-llms-full` | off | Write `llms.txt` but skip `llms-full.txt` |
+| `--no-overview` | off | Skip writing `overview.html` |
 | `--version`, `-v` | — | Print version |
 | `--help`, `-h` | — | Show help |
+
+## Companion outputs (v0.3+)
+
+Every build now emits four extra files at the root, alongside `index.html`:
+
+| File | Purpose |
+|------|---------|
+| `overview.html` | Cross-document dashboard — aggregates every `## Open Questions`, `## Decisions`, `## Risks`, `## Assumptions`, `## Blockers`, and `## TODOs` section from every `.md` into one scannable view. A link appears in the sidebar of `index.html` whenever at least one such section is detected. |
+| `manifest.json` | Machine-readable index. One JSON file listing every doc with title, section, word count, frontmatter tags, top-level headings, counts of detected interest sections, and mtime. Read this file to give an agent or tool a complete picture of what's in the bundle without parsing any HTML. |
+| `llms.txt` | Follows the [llmstxt.org](https://llmstxt.org) convention — title + first-paragraph per doc, grouped by section. Short index optimized for LLM context injection. |
+| `llms-full.txt` | Full concatenated Markdown bundle with per-doc metadata comments — drop into an LLM prompt when you want it to see everything. |
+
+Turn any of them off with `--no-manifest`, `--no-llms`, `--no-llms-full`, or `--no-overview`.
+
+### Frontmatter
+
+The scanner understands a small YAML frontmatter block at the top of each `.md`:
+
+```markdown
+---
+title: Landing Page PRD
+tags: [prd, step-9, lyra]
+section: Specs
+---
+
+# Landing Page PRD
+...
+```
+
+Keys currently read: `title` (overrides the first `#` heading), `tags` (inline `[a, b]` or block list), and `section` (overrides the folder-based section inference).
+
+### Interest sections
+
+Sections the overview dashboard picks up (case-insensitive, any `##` or `###` heading level):
+
+- `Open Questions` / `Questions`
+- `Open Decisions` / `Decisions`
+- `Risks` / `Risk`
+- `Assumptions`
+- `Blockers` / `Blocked by`
+- `TODO` / `TODOs` / `To Do`
+
+Markdown task-list items like `- [ ] thing` and `- [x] done` render as open/done checkbox markers in the overview (currently read-only — the source of truth stays in the `.md`).
 
 ### Config file
 

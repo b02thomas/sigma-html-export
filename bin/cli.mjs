@@ -61,8 +61,20 @@ Options:
   --force, -f            Rebuild every HTML even if MD is older
   --themes               List built-in themes
   --lang <code>          HTML lang attribute (default: en)
+  --no-manifest          Skip writing manifest.json
+  --no-llms              Skip writing llms.txt / llms-full.txt
+  --no-llms-full         Write llms.txt but skip the full concatenated bundle
+  --no-overview          Skip writing overview.html
   --version, -v          Print version
   --help, -h             Show this help
+
+Companion outputs (v0.3+, on by default):
+  overview.html          Cross-doc dashboard aggregating ## Open Questions / Decisions /
+                         Risks / Assumptions / Blockers / TODOs from every .md
+  manifest.json          Agent-readable index: every doc with title, section, words,
+                         tags, headings, mtime — read this one file to know what exists
+  llms.txt               Short index for LLM context injection (title + 1st paragraph)
+  llms-full.txt          Full concatenated Markdown bundle for LLM context
 
 Config file (optional): place sigma-html-export.config.json in the root:
   {

@@ -9,5 +9,11 @@ build
 # Generated demo output (regenerate with `npm run demo`)
 demo/**/*.html
 demo/index.html
+demo/manifest.json
+demo/llms.txt
+demo/llms-full.txt
 demo-narrative/**/*.html
 demo-narrative/index.html
+demo-narrative/manifest.json
+demo-narrative/llms.txt
+demo-narrative/llms-full.txt
