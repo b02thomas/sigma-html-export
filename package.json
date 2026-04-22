@@ -1,7 +1,7 @@
 {
   "name": "sigma-html-export",
-  "version": "0.2.0",
-  "description": "Turn a folder of Markdown files into a linked static HTML dashboard. Zero build step, works offline, incremental.",
+  "version": "0.3.0",
+  "description": "Turn a folder of Markdown files into a linked static HTML dashboard with manifest.json, llms.txt, and cross-document overview. Zero build step, works offline, incremental.",
   "type": "module",
   "bin": {
     "sigma-html-export": "./bin/cli.mjs"
